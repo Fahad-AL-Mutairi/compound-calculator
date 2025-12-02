@@ -1,0 +1,28 @@
+@if (!results()) {
+    <p class="center">Please enter som values and press Calculate</p>
+}
+@else {
+    <table>
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Investment Value</th>
+                <th>Interest (Year)</th>
+                <th>Total Interest</th>
+                <th>Invested Capital</th>
+            </tr>
+        </thead>
+        <tbody>
+        @for (result of results(); track $index) {
+            <tr>
+                <td>{{result.year}}</td>
+                <td>{{result.valueEndOfYear | currency : "SAR "}}</td>
+                <td>{{result.interest | currency : "SAR "}}</td>
+                <td>{{result.totalInterest | currency : "SAR "}}</td>
+                <td>{{result.totalAmountInvested | currency : "SAR "}}</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
